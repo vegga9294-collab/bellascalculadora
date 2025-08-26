@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Bellas Variedades</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="logo.jpeg" type="image/jpeg">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    img.logo {
+      width: 160px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #39FF14;
+      font-size: 1.8em;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+    label {
+      font-size: 1.1em;
+      display: block;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 15px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 300px;
+      text-align: center;
+      background-color: #222;
+      color: #fff;
+      outline: none;
+      box-shadow: 0 0 10px rgba(57,255,20,0.4);
+    }
+    button {
+      margin-top: 25px;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 12px;
+      background-color: #39FF14;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      width: 80%;
+      max-width: 300px;
+      transition: 0.2s;
+    }
+    button:active {
+      background-color: #2ecc40;
+    }
+    #resultado {
+      margin-top: 35px;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #39FF14;
+    }
+  </style>
+</head>
+<body>
+  <img src="logo.jpeg" alt="Logo Bellas Variedades" class="logo">
+  <h1>Calculadora Bellas Variedades</h1>
+  <label for="valor">Digite o valor da peça:</label>
+  <input type="number" id="valor" placeholder="Ex: 150,00" inputmode="decimal" step="0.01">
+  <button onclick="calcular()">Calcular</button>
+  <div id="resultado"></div>
+
+  <script>
+    function calcular() {
+      let valor = parseFloat(document.getElementById("valor").value.replace(",", "."));
+      if (isNaN(valor)) {
+        document.getElementById("resultado").innerHTML = "⚠️ Insira um valor válido.";
+        return;
+      }
+      let resultado = (valor * 2) * 1.3571;
+      document.getElementById("resultado").innerHTML = "💰 Valor final: R$ " + resultado.toFixed(2).replace(".", ",");
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+      .then(() => console.log('Service Worker registrado!'))
+      .catch(err => console.log('Erro no Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
